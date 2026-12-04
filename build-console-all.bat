@@ -9,8 +9,8 @@ echo.
 
 set list=console_UCF.json
 set list=%list%;console_UCF_stealth.json
-set list=%list%;console_UCF_084.json
-set list=%list%;console_UCF_084_stealth.json
+set list=%list%;console_UCF_084b.json
+set list=%list%;console_UCF_084b_stealth.json
 set list=%list%;console_mods_stealth.json
 set list=%list%;console_mods_tournament.json
 set list=%list%;console_mods_friendlies.json
