@@ -1,0 +1,24 @@
+{
+  "outputFiles": [
+    {
+      "file": "Output/Console/g_ucf_084b_stealth.bin"
+    },
+    {
+      "file": "Output/Console/g_ucf_084b_stealth.txt"
+    }
+  ],
+  "codes": [
+    {
+      "name": "UCF 0.84b Slippi",
+      "authors": ["PracticalTAS", "Altimor", "CarVac", "Krohnos"],
+      "build": [
+        {
+          "type": "injectFolder",
+          "sourceFolder": "External/UCF 0.84b/UCF",
+          "isRecursive": true,
+          "annotation": "UCF v0.84b"
+        }
+      ]
+    }
+  ]
+}

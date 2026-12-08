@@ -1,0 +1,39 @@
+{
+  "outputFiles": [
+    {
+      "file": "Output/Console/g_ucf_084b.bin"
+    },
+    {
+      "file": "Output/Console/g_ucf_084b.txt"
+    }
+  ],
+  "codes": [
+    {
+      "name": "UCF Slippi",
+      "authors": [
+        "Dan Salvato",
+        "tauKhan",
+        "UnclePunch",
+        "Fizzi",
+        "PracticalTAS",
+        "Altimor",
+        "CarVac",
+        "Krohnos"
+      ],
+      "build": [
+        {
+          "type": "injectFolder",
+          "sourceFolder": "External/UCF 0.84b/UCF",
+          "isRecursive": true,
+          "annotation": "UCF v0.84b"
+        },
+        {
+          "type": "injectFolder",
+          "sourceFolder": "External/UCF 0.84b/Indicator",
+          "isRecursive": true,
+          "annotation": "UCF CSS Indicator"
+        }
+      ]
+    }
+  ]
+}
