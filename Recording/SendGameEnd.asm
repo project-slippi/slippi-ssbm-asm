@@ -118,6 +118,44 @@ PlayerPlacementsLoopCheck:
 PlayerPlacementsLoopEnd:
 PlayerPlacementsEnd:
 
+PlayerSDCountsLoopInit:
+li REG_PlayerSlot, 0 # Start at slot 1
+PlayerSDCountsLoopStart:
+  # find player SD count for this slot
+  mr r3, REG_PlayerSlot
+  bl FN_GetPlayerSDCount
+
+  # write SD count result to buffer
+  mulli r4, REG_PlayerSlot, 2
+  addi r4, r4, GAME_END_TXB_SD_COUNTS
+  sthx r3, r4, REG_Buffer
+
+PlayerSDCountsLoopCheck:
+  addi REG_PlayerSlot,REG_PlayerSlot,0x1
+  cmpwi REG_PlayerSlot,3
+  ble PlayerSDCountsLoopStart
+PlayerSDCountsLoopEnd:
+PlayerSDCountsEnd:
+
+PlayerDamageDealtsLoopInit:
+li REG_PlayerSlot, 0 # Start at slot 1
+PlayerDamageDealtsLoopStart:
+  # find player SD count for this slot
+  mr r3, REG_PlayerSlot
+  bl FN_GetPlayerDamageDealt
+
+  # write damage dealt result to buffer
+  mulli r4, REG_PlayerSlot, 4
+  addi r4, r4, GAME_END_TXB_DAMAGE_DEALTS
+  stwx r3, r4, REG_Buffer
+
+PlayerDamageDealtsLoopCheck:
+  addi REG_PlayerSlot,REG_PlayerSlot,0x1
+  cmpwi REG_PlayerSlot,3
+  ble PlayerDamageDealtsLoopStart
+PlayerDamageDealtsLoopEnd:
+PlayerDamageDealtsEnd:
+
 #------------- Transfer Buffer ------------
   mr  r3,REG_Buffer
   li  r4,GAME_END_TXB_SIZE
@@ -146,11 +184,11 @@ mulli r11, r3, 0xA8
 add r11, r11, r12 # MatchEndPlayerStruct
 
 #Check if player partook in last game
-lbz r3, 0x58(r11)
+lbz r3, 0x58(r11) # offset to player type 0x58 + 0x0
 cmpwi r3, 3
 beq FN_GetPlayerPlacementPlayerMissing
 
-lbz r3, 0x5E(r11) # offset to player standing
+lbz r3, 0x5E(r11) # offset to player standing 0x58 + 0x6
 b FN_GetPlayerPlacementReturn
 
 FN_GetPlayerPlacementPlayerMissing:
@@ -159,6 +197,63 @@ li r3, -1
 FN_GetPlayerPlacementReturn:
 blr
 
+################################################################################
+# Function: FN_GetPlayerSDCount
+################################################################################
+# Determines the player SD count in last match for a given player slot
+# Inputs:
+# r3: Player slot (starting at 1)
+# Outputs:
+# r3: Player SD count
+################################################################################
+FN_GetPlayerSDCount:
+
+load r12, 0x80479da4 # MatchEndStruct
+mulli r11, r3, 0xA8
+add r11, r11, r12 # MatchEndPlayerStruct
+
+#Check if player partook in last game
+lbz r3, 0x58(r11) # offset to player type 0x58 + 0x0
+cmpwi r3, 3
+beq FN_GetPlayerSDCountPlayerMissing
+
+lhz r3, 0x62(r11) # offset to player SD count 0x58 + 0xA
+b FN_GetPlayerSDCountReturn
+
+FN_GetPlayerSDCountPlayerMissing:
+li r3, -1
+
+FN_GetPlayerSDCountReturn:
+blr
+
+################################################################################
+# Function: FN_GetPlayerDamageDealt
+################################################################################
+# Determines the player damage dealt in last match for a given player slot
+# Inputs:
+# r3: Player slot (starting at 1)
+# Outputs:
+# r3: Player damage dealt
+################################################################################
+FN_GetPlayerDamageDealt:
+
+load r12, 0x80479da4 # MatchEndStruct
+mulli r11, r3, 0xA8
+add r11, r11, r12 # MatchEndPlayerStruct
+
+#Check if player partook in last game
+lbz r3, 0x58(r11) # offset to player type 0x58 + 0
+cmpwi r3, 3
+beq FN_GetPlayerDamageDealtPlayerMissing
+
+lwz r3, 0x98(r11) # offset to player damage dealt 0x58 + 0x40
+b FN_GetPlayerDamageDealtReturn
+
+FN_GetPlayerDamageDealtPlayerMissing:
+li r3, -1
+
+FN_GetPlayerDamageDealtReturn:
+blr
 
 Injection_Exit:
   restore
