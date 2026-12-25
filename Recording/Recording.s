@@ -7,7 +7,9 @@
 .set GAME_END_TXB_END_METHOD, GAME_END_TXB_COMMAND + 1 # u8
 .set GAME_END_TXB_LRAS_INITIATOR, GAME_END_TXB_END_METHOD + 1 # u8
 .set GAME_END_TXB_PLACEMENTS, GAME_END_TXB_LRAS_INITIATOR + 1 # u8[4]
-.set GAME_END_TXB_SIZE, GAME_END_TXB_PLACEMENTS + 4
+.set GAME_END_TXB_SD_COUNTS, GAME_END_TXB_PLACEMENTS + 4 # u16[4]
+.set GAME_END_TXB_DAMAGE_DEALTS, GAME_END_TXB_SD_COUNTS + 8 # u32[4]
+.set GAME_END_TXB_SIZE, GAME_END_TXB_DAMAGE_DEALTS + 16
 
 ################################################################################
 # Command bytes
@@ -86,8 +88,8 @@
 
 # build version number. Each byte is one digit
 # any change in command data should result in a minor version change
-# current version: 3.20.0
-.set CURRENT_VERSION,0x03140000
+# current version: 3.21.0
+.set CURRENT_VERSION,0x03150000
 
 ################################################################################
 # Static Function Locations
